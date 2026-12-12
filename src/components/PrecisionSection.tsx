@@ -45,10 +45,10 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
   return (
     <section
       id="precisao"
-      className="bg-[#FAFAF9] text-[#09090B] py-16 sm:py-24"
+      className="bg-[#FAFAF9] text-[#09090B] py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
           {/* Left: Innovative 3D Optical Scan Sculpture Visual */}
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl border border-black/[0.08] bg-[#F2F2EF]">
@@ -76,7 +76,7 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8D6E22]">
               Método &amp; Cuidado
             </p>
-            <h2 className="mt-2 text-balance text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-[#09090B]">
+            <h2 className="mt-2.5 text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#09090B]">
               Excelência em cada detalhe.
             </h2>
 
@@ -85,7 +85,7 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
               ref={containerRef}
               role="tablist"
               aria-label="Pilares do atendimento clínico"
-              className="relative mt-6 grid grid-cols-3 rounded-xl bg-[#EFEFED] p-1 border border-black/[0.06]"
+              className="relative mt-7 grid grid-cols-3 rounded-xl bg-[#EFEFED] p-1 border border-black/[0.06]"
             >
               {PRECISION_PILLARS.map((pillar, idx) => (
                 <button
@@ -125,21 +125,21 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
               id={`panel-${currentPillar.id}`}
               role="tabpanel"
               key={currentPillar.id}
-              className="state-blur-enter mt-6"
+              className="state-blur-enter mt-7"
             >
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B]">
                 {currentPillar.title}
               </h3>
-              <p className="mt-2.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#09090B]/72">
+              <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#09090B]/72">
                 {currentPillar.description}
               </p>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-8">
               <button
                 type="button"
                 onClick={() => onOpenBooking('avaliacao')}
-                className="tactile-press hover-dark-btn hover-underline-cta flex min-h-[50px] w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-2xl bg-[#09090B] px-6 py-3 text-sm font-semibold text-[#FAFAFA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8D6E22]"
+                className="tactile-press hover-dark-btn hover-underline-cta flex min-h-[52px] w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-2xl bg-[#09090B] px-6 py-3 text-sm font-semibold text-[#FAFAFA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8D6E22]"
               >
                 <span className="whitespace-nowrap">Reservar Horário pelo WhatsApp</span>
                 <ArrowUpRight className="cta-arrow h-4 w-4 text-[#E2C265] shrink-0" aria-hidden="true" />
@@ -148,17 +148,17 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
           </div>
         </div>
 
-        {/* Authentic Pre-Launch Band (replaces fictional testimonials) */}
-        <div className="mt-14 border-t border-black/[0.08] pt-10">
+        {/* Authentic Pre-Launch Band with generous Apple separation & zero location repetition */}
+        <div className="mt-20 border-t border-black/[0.08] pt-14 sm:mt-24 sm:pt-16">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8D6E22]">
-                Pré-Inauguração · {CLINIC_INFO.locationDisplay}
+                Pré-Inauguração
               </p>
-              <h3 className="mt-2 text-balance text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#09090B]">
+              <h3 className="mt-2.5 text-balance text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#09090B]">
                 {CLINIC_INFO.preLaunchHeadline}
               </h3>
-              <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#09090B]/70">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#09090B]/70">
                 {CLINIC_INFO.preLaunchSummary}
               </p>
             </div>
@@ -173,19 +173,19 @@ export function PrecisionSection({ onOpenBooking }: PrecisionSectionProps) {
             </button>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {PRE_LAUNCH_PILLARS.map((pillar) => (
               <div
                 key={pillar.id}
-                className="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6"
+                className="rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-7"
               >
                 <span className="text-xs font-semibold tracking-[0.16em] text-[#8D6E22] tabular-nums">
                   {pillar.index}
                 </span>
-                <h4 className="mt-2 text-base font-semibold text-[#09090B]">
+                <h4 className="mt-2.5 text-base font-semibold text-[#09090B]">
                   {pillar.title}
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#09090B]/68">
+                <p className="mt-2 text-sm leading-relaxed text-[#09090B]/68">
                   {pillar.description}
                 </p>
               </div>

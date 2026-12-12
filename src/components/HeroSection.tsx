@@ -8,7 +8,7 @@ import {
   useTransform,
 } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { CLINIC_INFO, IMAGES } from '../data/clinicData';
+import { IMAGES } from '../data/clinicData';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -20,7 +20,7 @@ const MARQUEE_ITEMS = [
   'ODONTOLOGIA ESTÉTICA',
   'REABILITAÇÃO ORAL',
   'TODAS AS ESPECIALIDADES',
-  'AV. IMIRIM · SÃO PAULO',
+  'CUIDADO HUMANIZADO',
 ];
 
 export function HeroSection({ onOpenBooking }: HeroSectionProps) {
@@ -32,8 +32,8 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     offset: ['start start', 'end start'],
   });
 
-  const rawScrollY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const rawScrollRotate = useTransform(scrollYProgress, [0, 1], [-6, -2.5]);
+  const rawScrollY = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const rawScrollRotate = useTransform(scrollYProgress, [0, 1], [-3.2, -1]);
   const smoothScrollY = useSpring(rawScrollY, { stiffness: 180, damping: 28, mass: 0.8 });
   const smoothScrollRotate = useSpring(rawScrollRotate, { stiffness: 180, damping: 28, mass: 0.8 });
 
@@ -47,8 +47,8 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    tiltX.set(nx * 10);
-    tiltY.set(ny * 8);
+    tiltX.set(nx * 8);
+    tiltY.set(ny * 6);
   };
 
   const handleCardPointerLeave = () => {
@@ -60,34 +60,37 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="topo"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#F6F7F9] text-[#09090B] pt-14 md:pt-16"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#F6F7F9] text-[#09090B] pt-16 md:pt-20"
     >
-      {/* Porcelain-White Editorial Stage */}
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-6 pt-4 sm:px-6 sm:pt-7 lg:px-8 lg:pb-10 lg:pt-8">
-        {/* Quiet Apple-style micro-credits row (unboxed text, zero pills) */}
-        <div className="hero-deco flex items-center justify-between gap-4 text-[11px] sm:text-xs font-medium tracking-[0.04em] text-[#09090B]/60">
+      {/* Porcelain-White Editorial Stage with generous Apple breathing room */}
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-9 lg:px-8 lg:pb-14 lg:pt-10">
+        {/* Quiet single-idea top credit (no repeated address) */}
+        <div className="hero-deco flex items-center justify-center md:justify-between gap-4 text-[11px] sm:text-xs font-medium tracking-[0.06em] text-[#09090B]/58">
           <span>Odontologia Estética e Reabilitadora</span>
           <span className="hidden md:inline tracking-[0.16em] font-semibold text-[#09090B]/80">
             DR. GUILHERME HENRIQUES
           </span>
-          <span className="whitespace-nowrap">{CLINIC_INFO.locationShort}</span>
         </div>
 
-        {/* 3-LAYER OVERLAPPING DEPTH COMPOSITION */}
-        <div className="relative my-auto flex flex-col items-center pt-3 pb-2 sm:pt-5">
-          {/* LAYER 1 (Back): Giant Optical Display Headline */}
+        {/* 3-LAYER CALIBRATED OVERLAPPING DEPTH COMPOSITION (~80% "sorriso" visible) */}
+        <div className="relative my-auto flex flex-col items-center pt-7 pb-3 sm:pt-10 sm:pb-4">
+          {/* LAYER 1 (Back): Optical Display Headline */}
           <div className="hero-lead relative z-0 w-full text-center select-none">
-            <h1 className="apple-display text-balance font-bold text-[#09090B] text-[clamp(2.55rem,11.2vw,6.4rem)]">
+            <h1 className="apple-display text-balance font-bold text-[#09090B] text-[clamp(2.45rem,10.4vw,6rem)]">
               <span className="block">Transformando</span>
               <span className="block">
-                o seu <span className="text-[#8D6E22]">sorriso</span>
+                o seu{' '}
+                <span id="hero-sorriso" className="text-[#8D6E22]">
+                  sorriso
+                </span>
               </span>
             </h1>
           </div>
 
-          {/* LAYER 2 (Front): Tilted Floating Frosted-Glass Card with Attached Tooth Sculpture */}
+          {/* LAYER 2 (Front): Clean Frosted-Glass Sculpture Card overlapping ~20% of "sorriso" */}
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.95 }}
+            id="hero-glass-card"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             transition={
               reduceMotion
@@ -96,12 +99,12 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
             }
             onPointerMove={handleCardPointerMove}
             onPointerLeave={handleCardPointerLeave}
-            className="relative z-20 -mt-3 -mb-16 sm:-mt-8 sm:-mb-24 lg:-mt-10 lg:-mb-28 w-[224px] sm:w-[286px] lg:w-[324px]"
+            className="relative z-20 -mt-2.5 -mb-14 sm:-mt-4 sm:-mb-20 lg:-mt-5 lg:-mb-24 w-[224px] sm:w-[286px] lg:w-[324px]"
           >
             <motion.div
               style={
                 reduceMotion
-                  ? { transform: 'rotate(-6.5deg)' }
+                  ? { transform: 'rotate(-3.2deg)' }
                   : {
                       y: smoothScrollY,
                       rotate: smoothScrollRotate,
@@ -114,7 +117,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                 style={reduceMotion ? undefined : { y: springTiltY }}
                 className="apple-glass-card relative overflow-hidden rounded-[26px] sm:rounded-[32px] p-2 sm:p-2.5"
               >
-                <div className="relative aspect-[4/3.65] w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#EEF2F5]">
+                <div className="relative aspect-[4/3.55] w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#EEF2F5]">
                   <ResilientImage
                     src={IMAGES.heroToothGlass}
                     alt="Escultura minimalista de dente em porcelana clara sobre plano de vidro translúcido"
@@ -127,19 +130,12 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                     aria-hidden="true"
                   />
                 </div>
-
-                <div className="mt-2 flex items-center justify-between gap-2 px-2 pb-0.5 text-[11px] font-medium tracking-[0.02em] text-[#09090B]/75">
-                  <span className="whitespace-nowrap">Estética Oral</span>
-                  <span className="whitespace-nowrap font-semibold text-[#8D6E22]">
-                    Pré-Inauguração
-                  </span>
-                </div>
               </motion.div>
             </motion.div>
           </motion.div>
 
-          {/* LAYER 3 (Base Stage): Rounded Obsidian Showcase Container with Gold Thumb-Zone CTA */}
-          <div className="hero-support-2 relative z-10 w-full overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#09090B] text-[#FAFAFA] px-5 pb-6 pt-22 sm:px-8 sm:pb-8 sm:pt-30 lg:px-12 lg:pb-10 lg:pt-32 shadow-[0_28px_64px_-24px_rgba(9,9,11,0.34)]">
+          {/* LAYER 3 (Base Stage): Rounded Obsidian Showcase Container with generous padding & single clean CTA */}
+          <div className="hero-support-2 relative z-10 w-full overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#09090B] text-[#FAFAFA] px-6 pb-8 pt-22 sm:px-9 sm:pb-10 sm:pt-28 lg:px-12 lg:pb-12 lg:pt-32 shadow-[0_28px_64px_-24px_rgba(9,9,11,0.34)]">
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E2C265]/40 to-transparent"
               aria-hidden="true"
@@ -149,34 +145,27 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               aria-hidden="true"
             />
 
-            <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-lg text-center lg:text-left">
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-[#FAFAFA]/70">
-                  <span className="font-semibold tracking-[0.14em] text-[#E2C265]">
-                    PRÉ-INAUGURAÇÃO
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{CLINIC_INFO.locationDisplay}</span>
-                </div>
+                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#E2C265]">
+                  Em breve, inauguração
+                </p>
 
-                <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#FAFAFA]/85">
-                  {CLINIC_INFO.tagline} Todas as especialidades odontológicas com cuidado completo e
-                  humanizado.
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#FAFAFA]/84">
+                  Todas as especialidades odontológicas com cuidado completo, conforto e
+                  naturalidade.
                 </p>
               </div>
 
-              <div className="flex flex-col items-center lg:items-end gap-2 w-full lg:w-auto shrink-0">
+              <div className="w-full lg:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => onOpenBooking('avaliacao')}
-                  className="tactile-press hover-gold-btn hover-underline-cta flex min-h-[54px] w-full lg:w-auto items-center justify-between lg:justify-center gap-4 rounded-2xl bg-[#E2C265] px-6 py-3.5 text-base font-semibold text-[#09090B] shadow-lg shadow-black/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
+                  className="tactile-press hover-gold-btn hover-underline-cta flex min-h-[54px] w-full lg:w-auto items-center justify-between lg:justify-center gap-4 rounded-2xl bg-[#E2C265] px-7 py-3.5 text-base font-semibold text-[#09090B] shadow-lg shadow-black/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
                 >
                   <span className="whitespace-nowrap">Agendar Consulta</span>
                   <ArrowUpRight className="cta-arrow h-5 w-5 shrink-0" aria-hidden="true" />
                 </button>
-                <p className="text-[11px] sm:text-xs text-[#FAFAFA]/60 tracking-[0.01em] text-center lg:text-right">
-                  Em breve, data de inauguração · Confirmação via WhatsApp
-                </p>
               </div>
             </div>
           </div>
@@ -185,7 +174,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
 
       {/* Editorial Marquee Transition into Dark Obsidian Sections */}
       <div
-        className="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-3.5 overflow-hidden"
+        className="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-4 overflow-hidden"
         aria-hidden="true"
       >
         <div className="marquee-track">

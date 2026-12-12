@@ -10,10 +10,10 @@ export function Footer({ onOpenBooking }: FooterProps) {
   const directWhatsAppUrl = buildWhatsAppBookingUrl();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#09090B] pb-24 pt-12 text-[#FAFAFA]/68 md:pb-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          {/* Complete Signature: GH Monogram + Clinic Full Name + Responsible Doctor + Location */}
+    <footer className="border-t border-white/[0.08] bg-[#09090B] pb-28 pt-16 text-[#FAFAFA]/68 md:pb-16 md:pt-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          {/* Complete Signature: GH Monogram + Clinic Full Name + Responsible Doctor + Location (2nd Location anchor) */}
           <div className="flex items-start gap-4">
             <div className="h-14 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#E2C265]/25 bg-[#141416] p-1.5">
               <img
@@ -31,7 +31,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
               <p className="mt-0.5 text-xs font-medium text-[#E2C265]">
                 {CLINIC_INFO.subtitle}
               </p>
-              <p className="mt-2 text-xs text-[#FAFAFA]/65">
+              <p className="mt-2.5 text-xs text-[#FAFAFA]/65">
                 Responsável:{' '}
                 <span className="text-[#FAFAFA]/90">{CLINIC_INFO.doctorName}</span>{' '}
                 (
@@ -45,7 +45,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
                 </a>
                 )
               </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#FAFAFA]/58">
+              <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#FAFAFA]/58">
                 <span>{CLINIC_INFO.locationDisplay}</span>
                 <span aria-hidden="true">·</span>
                 <a
@@ -62,8 +62,8 @@ export function Footer({ onOpenBooking }: FooterProps) {
           </div>
 
           {/* Official Channels & Navigation */}
-          <div className="flex flex-col gap-4 lg:items-end">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+          <div className="flex flex-col gap-5 lg:items-end">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm">
               <a
                 href="#tratamentos"
                 className="hover:text-[#FAFAFA] transition-colors whitespace-nowrap"
@@ -120,11 +120,10 @@ export function Footer({ onOpenBooking }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/[0.08] pt-6 text-xs text-[#FAFAFA]/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 border-t border-white/[0.08] pt-6 text-xs text-[#FAFAFA]/45">
           <p>
             © {new Date().getFullYear()} {CLINIC_INFO.fullName}. Todos os direitos reservados.
           </p>
-          <p>Pré-inauguração · {CLINIC_INFO.locationDisplay}</p>
         </div>
       </div>
     </footer>

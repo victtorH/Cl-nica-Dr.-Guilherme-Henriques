@@ -14,7 +14,7 @@ export function SuiteShowcaseSection({ onOpenBooking }: SuiteShowcaseSectionProp
   return (
     <section
       id="clinica"
-      className="relative overflow-hidden bg-[#09090B] py-20 sm:py-28 lg:py-36"
+      className="relative overflow-hidden bg-[#09090B] py-24 sm:py-32 lg:py-40"
     >
       {/* Full-bleed Architectural Suite Background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -27,11 +27,11 @@ export function SuiteShowcaseSection({ onOpenBooking }: SuiteShowcaseSectionProp
         <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/82 via-[#09090B]/48 to-[#09090B]/95" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[540px] sm:min-h-[620px] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8">
-        {/* Top Bar inside Showcase */}
+      <div className="relative z-10 mx-auto flex min-h-[560px] sm:min-h-[640px] max-w-7xl flex-col justify-between px-5 sm:px-6 lg:px-8">
+        {/* Top Bar inside Showcase (1st intentional Location anchor) */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.12] pb-5">
           <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#E2C265]">
-            {CLINIC_INFO.shortName} · {current.label}
+            Clínica · {current.label}
           </span>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#FAFAFA]/78">
@@ -53,29 +53,26 @@ export function SuiteShowcaseSection({ onOpenBooking }: SuiteShowcaseSectionProp
         </div>
 
         {/* Center Editorial Statement */}
-        <div className="my-auto py-12">
-          <h2 className="max-w-3xl text-balance text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.04] text-[#FAFAFA]">
+        <div className="my-auto py-14 sm:py-16">
+          <h2 className="max-w-3xl text-balance text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.06] text-[#FAFAFA]">
             Transformando <span className="text-[#E2C265]">sorrisos</span>, elevando a autoestima.
           </h2>
-          <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#FAFAFA]/82">
+          <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#FAFAFA]/82">
             {current.caption}
           </p>
         </div>
 
         {/* Bottom Decision & Environment Thumbnail Switcher */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
           <div className="w-full md:w-auto">
             <button
               type="button"
               onClick={() => onOpenBooking('avaliacao')}
-              className="tactile-press hover-gold-btn hover-underline-cta flex min-h-[54px] w-full md:w-auto items-center justify-between md:justify-center gap-4 rounded-xl bg-[#E2C265] px-7 py-3.5 text-base font-semibold text-[#09090B] shadow-lg shadow-black/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
+              className="tactile-press hover-gold-btn hover-underline-cta flex min-h-[54px] w-full md:w-auto items-center justify-between md:justify-center gap-4 rounded-2xl bg-[#E2C265] px-7 py-3.5 text-base font-semibold text-[#09090B] shadow-lg shadow-black/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAFAFA]"
             >
               <span className="whitespace-nowrap">Agendar pelo WhatsApp</span>
               <ArrowUpRight className="cta-arrow h-5 w-5 shrink-0" aria-hidden="true" />
             </button>
-            <p className="mt-2.5 text-xs text-[#FAFAFA]/65 text-center md:text-left">
-              Em breve, data de inauguração · Todas as especialidades odontológicas
-            </p>
           </div>
 
           <div

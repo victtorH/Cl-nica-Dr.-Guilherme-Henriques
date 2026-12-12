@@ -57,7 +57,7 @@ export const CLINIC_INFO = {
   tagline: 'Transformando sorrisos, elevando a autoestima.',
   preLaunchHeadline: 'Em breve, data de inauguração!',
   preLaunchSummary:
-    'Fachada finalizada e últimos ajustes internos na Av. Imirim. Garanta sua prioridade na agenda de abertura pelo WhatsApp.',
+    'Fachada finalizada e últimos ajustes internos. Garanta prioridade na agenda de abertura pelo WhatsApp.',
 } as const;
 
 export const IMAGES = {
@@ -150,19 +150,19 @@ export const PRE_LAUNCH_PILLARS: ClinicValuePillar[] = [
     id: 'especialidades',
     index: '01',
     title: 'Todas as especialidades',
-    description: 'Odontologia Estética, Reabilitadora e prevenção integradas no mesmo espaço.',
+    description: 'Estética, reabilitação e prevenção integradas no mesmo espaço.',
   },
   {
     id: 'humanizado',
     index: '02',
-    title: 'Cuidado completo e humanizado',
-    description: 'Atendimento próximo, transparente e pensado no seu conforto do início ao fim.',
+    title: 'Cuidado humanizado',
+    description: 'Atendimento próximo, transparente e pensado no seu conforto.',
   },
   {
     id: 'inovacao',
     index: '03',
     title: 'Excelência e inovação',
-    description: 'Estrutura nova na Av. Imirim com tecnologia moderna para resultados naturais.',
+    description: 'Estrutura nova com tecnologia moderna para resultados naturais.',
   },
 ];
 
@@ -170,21 +170,21 @@ export const SUITE_VIEWS: SuiteView[] = [
   {
     id: 'suite-principal',
     label: 'Consultório',
-    caption: 'Ambiente planejado para máxima excelência, conforto acústico e atendimento sem pressa.',
+    caption: 'Ambiente planejado para conforto acústico, calma e atendimento sem pressa.',
     image: IMAGES.clinicSuite,
     imageAlt: 'Consultório odontológico minimalista em pedra preta, cadeira branco-pérola e iluminação dourada',
   },
   {
     id: 'lounge',
     label: 'Recepção',
-    caption: 'Fachada finalizada e últimos ajustes internos na Av. Imirim — São Paulo, SP.',
+    caption: 'Fachada finalizada e últimos ajustes internos para receber você com tranquilidade.',
     image: IMAGES.clinicLounge,
     imageAlt: 'Recepção minimalista em pedra escura, balcão de mármore branco e iluminação linear dourada',
   },
   {
     id: 'instrumentacao',
     label: 'Precisão',
-    caption: 'Instrumentação de alta precisão e rigor de biossegurança em todas as especialidades.',
+    caption: 'Instrumentação de alta precisão e rigor de biossegurança em cada atendimento.',
     image: IMAGES.clinicInstruments,
     imageAlt: 'Espelho clínico e sonda odontológica de precisão com acabamento dourado sobre pedra branca',
   },

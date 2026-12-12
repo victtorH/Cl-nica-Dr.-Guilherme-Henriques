@@ -36,20 +36,17 @@ export function TreatmentsCarousel({ onOpenBooking }: TreatmentsCarouselProps) {
   return (
     <section
       id="tratamentos"
-      className="bg-[#09090B] py-16 sm:py-24"
+      className="bg-[#09090B] py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#E2C265]">
               Especialidades
             </p>
-            <h2 className="mt-2 text-balance text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.06] text-[#FAFAFA]">
+            <h2 className="mt-2.5 text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#FAFAFA]">
               Estética e reabilitação.
             </h2>
-            <p className="mt-2 text-sm text-[#FAFAFA]/65">
-              Todas as especialidades odontológicas com máxima excelência, conforto e inovação.
-            </p>
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-4 lg:hidden">
@@ -83,13 +80,13 @@ export function TreatmentsCarousel({ onOpenBooking }: TreatmentsCarouselProps) {
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="snap-carousel mt-8 flex gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
+          className="snap-carousel mt-10 sm:mt-12 flex gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0"
           style={{ touchAction: 'pan-x pan-y' }}
         >
           {TREATMENTS.map((item) => (
             <article
               key={item.id}
-              className="hover-card-zoom group relative flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#121216] lg:w-auto lg:max-w-none"
+              className="hover-card-zoom group relative flex w-[82vw] max-w-[360px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#121216] lg:w-auto lg:max-w-none"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#09090B]">
                 <ResilientImage
@@ -102,7 +99,7 @@ export function TreatmentsCarousel({ onOpenBooking }: TreatmentsCarouselProps) {
                   aria-hidden="true"
                 />
 
-                <div className="absolute inset-x-5 top-4 flex items-center justify-between">
+                <div className="absolute inset-x-6 top-5 flex items-center justify-between">
                   <span className="text-xs font-medium tracking-[0.16em] text-[#FAFAFA]/75 tabular-nums">
                     {item.index}
                   </span>
@@ -111,17 +108,17 @@ export function TreatmentsCarousel({ onOpenBooking }: TreatmentsCarouselProps) {
                   </span>
                 </div>
 
-                <h3 className="absolute inset-x-5 bottom-4 text-2xl font-semibold tracking-tight text-[#FAFAFA]">
+                <h3 className="absolute inset-x-6 bottom-5 text-2xl font-semibold tracking-tight text-[#FAFAFA]">
                   {item.name}
                 </h3>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-6">
                 <p className="text-sm leading-relaxed text-[#FAFAFA]/72">
                   {item.tagline}
                 </p>
 
-                <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                <div className="mt-6 pt-4 border-t border-white/[0.08]">
                   <button
                     type="button"
                     onClick={() => onOpenBooking(item.id)}

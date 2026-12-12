@@ -62,11 +62,18 @@
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-/* Apple optical display typography: tight tracking & inverse leading at display scale */
+/* Apple optical display typography: tight tracking & balanced optical leading */
 .apple-display {
   font-optical-sizing: auto;
-  letter-spacing: -0.042em;
-  line-height: 0.94;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@media (min-width: 640px) {
+  .apple-display {
+    letter-spacing: -0.042em;
+    line-height: 0.96;
+  }
 }
 
 /* Apple translucent glass chrome materials (§12 Materials & Depth) */
