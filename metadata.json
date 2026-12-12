@@ -1,0 +1,6 @@
+{
+  "name": "Aurum Odontologia",
+  "description": "Clínica odontológica estética de alta precisão. Lentes de porcelana, clareamento a laser e planejamento digital do sorriso em ambiente minimalista.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

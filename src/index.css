@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+:root {
+  --bg-porcelain: #f6f7f9;
+  --bg-porcelain-pure: #ffffff;
+  --bg-obsidian: #09090b;
+  --bg-elevated: #121216;
+  --bg-surface: #18181d;
+  --text-light: #fafafa;
+  --text-dark: #09090b;
+  --gold-bright: #e2c265;
+  --gold-champagne: #d4af37;
+  --gold-on-light: #8d6e22;
+
+  /* Emil Kowalski & Apple motion curve tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-x: none;
+    background-color: var(--bg-obsidian);
+    color: var(--text-light);
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  /* Prevent iOS Safari input auto-zoom (mobile-native §4) */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Remove 300ms tap delay on interactive elements (mobile-native §5 & apple-design §1) */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent long-press text selection on controls only, never on body copy (mobile-native §8) */
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Apple optical display typography: tight tracking & inverse leading at display scale */
+.apple-display {
+  font-optical-sizing: auto;
+  letter-spacing: -0.042em;
+  line-height: 0.94;
+}
+
+/* Apple translucent glass chrome materials (§12 Materials & Depth) */
+.apple-glass-light {
+  background: rgba(246, 247, 249, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(9, 9, 11, 0.06);
+}
+
+.apple-glass-dark {
+  background: rgba(9, 9, 11, 0.74);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.apple-glass-card {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 34px 70px -18px rgba(9, 9, 11, 0.36),
+    0 12px 26px -10px rgba(9, 9, 11, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Tactile button press feedback: immediate response on pointer-down /:active (100ms ease-out) */
+.tactile-press {
+  transition:
+    transform 100ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover lifts gated behind fine-pointer hover capability so touch devices never get stuck hover */
+@media (hover: hover) and (pointer: fine) {
+  .hover-gold-btn:hover {
+    background-color: #ecd17f;
+  }
+
+  .hover-dark-btn:hover {
+    background-color: #1f1f26;
+  }
+
+  .hover-ghost-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(226, 194, 101, 0.55);
+  }
+
+  .hover-underline-cta:hover .cta-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .hover-card-zoom:hover .card-media {
+    transform: scale(1.03);
+  }
+}
+
+.cta-arrow {
+  transition: transform 180ms var(--ease-out);
+}
+
+.card-media {
+  transition: transform 420ms var(--ease-out);
+}
+
+/* Non-uniform hero entrance choreography (compositor-only, shrinking gaps) */
+@keyframes heroWaveIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 14px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOnlyIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-lead {
+  --rise: 16px;
+  animation: heroWaveIn 520ms var(--ease-out) 0ms both;
+}
+
+.hero-support-1 {
+  --rise: 12px;
+  animation: heroWaveIn 480ms var(--ease-out) 70ms both;
+}
+
+.hero-support-2 {
+  --rise: 8px;
+  animation: heroWaveIn 440ms var(--ease-out) 120ms both;
+}
+
+.hero-deco {
+  animation: fadeOnlyIn 380ms var(--ease-out) 0ms both;
+}
+
+/* Marquee constant linear motion */
+@keyframes editorialMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 32s linear infinite;
+}
+
+/* Blur-masked crossfade for booking confirmation & tab transitions */
+@keyframes blurStateEnter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+.state-blur-enter {
+  animation: blurStateEnter 240ms var(--ease-out) both;
+}
+
+/* Horizontal scroll snap carousel with clean hidden scrollbar */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.snap-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessibility 1: Reduced Motion — collapse choreography & remove movement, keep gentle crossfade */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-lead,
+  .hero-support-1,
+  .hero-support-2,
+  .hero-deco,
+  .state-blur-enter {
+    animation: fadeOnlyIn 200ms ease 0ms both;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .tactile-press:active {
+    transform: none;
+  }
+
+  .card-media,
+  .cta-arrow {
+    transition-duration: 120ms;
+  }
+}
+
+/* Accessibility 2: Reduced Transparency — solidify translucent surfaces (apple-design §14) */
+@media (prefers-reduced-transparency: reduce) {
+  .apple-glass-light {
+    background: #f6f7f9;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .apple-glass-dark {
+    background: #09090b;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .apple-glass-card {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Accessibility 3: High Contrast — stronger borders and crisp solid surfaces (apple-design §14) */
+@media (prefers-contrast: more) {
+  .apple-glass-light {
+    background: #ffffff;
+    border-bottom: 1.5px solid #09090b;
+  }
+
+  .apple-glass-dark {
+    background: #09090b;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .apple-glass-card {
+    background: #ffffff;
+    border: 2px solid #09090b;
+  }
+}
